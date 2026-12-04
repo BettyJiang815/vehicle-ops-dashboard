@@ -462,7 +462,7 @@ const Index = () => {
             )}
           </section>
 
-          <aside className="space-y-3 xl:sticky xl:top-[68px] xl:self-start">
+          <aside className="min-w-0 space-y-3 xl:sticky xl:top-[68px] xl:self-start">
             <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
               <h2 className="text-xs font-semibold text-slate-900">版本分布</h2>
               <div className="mt-2.5 space-y-2">
@@ -470,8 +470,8 @@ const Index = () => {
                   <p className="text-xs text-slate-400">暂无数据</p>
                 ) : (
                   versionGroups.map(([version, count]) => (
-                    <div key={version}>
-                      <div className="flex items-center justify-between gap-2">
+                    <div key={version} className="min-w-0">
+                      <div className="flex min-w-0 items-center justify-between gap-2">
                         <span className="truncate font-mono text-[11px] text-slate-600" title={version}>
                           {version}
                         </span>
@@ -496,14 +496,18 @@ const Index = () => {
                   <p className="text-xs text-slate-400">暂无版本 / 状态变更</p>
                 ) : (
                   events.slice(0, 10).map((event) => (
-                    <div key={event.id} className="text-[11px] leading-relaxed">
+                    <div key={event.id} className="min-w-0 text-[11px] leading-relaxed">
                       <div className="flex items-center gap-1.5 text-slate-400">
-                        <span>{fmtClock(event.created_at)}</span>
+                        <span className="shrink-0 tabular-nums">{fmtClock(event.created_at)}</span>
                         <span className="text-slate-300">·</span>
-                        <span className="font-medium text-slate-600">{event.alias || event.vin}</span>
+                        <span className="truncate font-medium text-slate-600">{event.alias || event.vin}</span>
                       </div>
-                      <div className="text-slate-500">
-                        {event.kind === "version" ? "固件版本" : event.field}：
+                      <div
+                        className="mt-0.5 min-w-0 text-slate-500 [overflow-wrap:anywhere]"
+                        title={`${prettyStatus(event.old_value)} → ${prettyStatus(event.new_value)}`}
+                      >
+                        <span className="text-slate-400">{event.kind === "version" ? "固件版本" : event.field}</span>
+                        <span className="text-slate-300">：</span>
                         <span className="text-slate-400 line-through">{prettyStatus(event.old_value)}</span>
                         <span className="mx-1 text-slate-300">→</span>
                         <span className="font-medium text-slate-700">{prettyStatus(event.new_value)}</span>
