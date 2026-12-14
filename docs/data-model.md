@@ -18,8 +18,9 @@
 | `purpose` | text | 约车目的 |
 | `slot` | text | 今日班次，如 `08:00-18:00` |
 | `heartbeat_at` | timestamptz | 最近一次上报时间 |
-| `deployed_by` | text | 当前版本的部署人 |
-| `deployed_at` | timestamptz | 当前版本的部署时间 |
+| `deployed_by` | text | 当前版本的发起人（OTA 任务 addUser） |
+| `deployed_at` | timestamptz | 当前版本的申请时间（OTA 任务 applyTime） |
+| `deploy_task` | bigint | 对应的 OTA 任务 ID，0 表示未知 |
 | `collected_at` | timestamptz | 本次采集时间 |
 | `payload` | jsonb | 原始 JSON，加字段不用改表 |
 

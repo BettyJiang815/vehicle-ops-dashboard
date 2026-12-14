@@ -23,6 +23,7 @@ class Vehicle:
     heartbeat_at: str | None = None
     deployed_by: str = ""
     deployed_at: str | None = None
+    deploy_task: int = 0
     raw: dict[str, Any] = field(default_factory=dict)
 
     @property

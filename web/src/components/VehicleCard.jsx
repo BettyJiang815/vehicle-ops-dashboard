@@ -135,17 +135,22 @@ export default function VehicleCard({ row, changedAt }) {
         <div
           className="mt-1 flex items-center gap-1 text-[10px] text-slate-500"
           title={
-            deploy?.at
-              ? `部署时间：${deploy.at.toLocaleString("zh-CN", { hour12: false })}`
-              : "数据源里没有这辆车当前版本的部署记录"
+            (deploy
+              ? [
+                  deploy.at ? `申请时间：${deploy.at.toLocaleString("zh-CN", { hour12: false })}` : "",
+                  deploy.task ? `任务 #${deploy.task}` : "",
+                ]
+                  .filter(Boolean)
+                  .join(" · ")
+              : "") || "数据源里没有这辆车当前版本的部署记录"
           }
         >
           <User className="h-2.5 w-2.5 shrink-0 text-slate-300" />
           <span className="truncate">
             {deploy
               ? [
-                  deploy.by ? `由 ${deploy.by}` : "部署人未知",
-                  deploy.at ? `于 ${fmtClock(deploy.at)} 部署` : "",
+                  deploy.by ? `由 ${deploy.by}` : "发起人未知",
+                  deploy.at ? `于 ${fmtClock(deploy.at)} 发起` : "",
                 ]
                   .filter(Boolean)
                   .join(" ")

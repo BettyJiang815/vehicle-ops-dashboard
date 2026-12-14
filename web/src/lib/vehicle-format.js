@@ -38,14 +38,14 @@ export function minutesSince(value) {
   return (Date.now() - date.getTime()) / 60000;
 }
 
-/** 当前版本的部署人 / 部署时间：优先用表字段，老数据回退到 payload 里的原始字段。 */
+/** 当前版本的发起人 / 申请时间：优先用表字段，老数据回退到 payload 里的原始字段。 */
 export function deployInfo(row) {
   if (!row) return null;
-  const by = String(row.deployed_by || row.payload?.autocarUser || "").trim();
-  const raw = row.deployed_at || (row.payload?.autocarTs ? Number(row.payload.autocarTs) : null);
-  const date = raw ? (typeof raw === "number" ? new Date(raw) : parseTime(raw)) : null;
+  const by = String(row.deployed_by || row.payload?.deployUser || row.payload?.autocarUser || "").trim();
+  const date = row.deployed_at ? parseTime(row.deployed_at) : null;
+  const task = Number(row.deploy_task || row.payload?.deployTask || row.payload?.autocarTask || 0) || 0;
   if (!by && !date) return null;
-  return { by, at: date };
+  return { by, at: date, task };
 }
 
 export function isOnline(row) {

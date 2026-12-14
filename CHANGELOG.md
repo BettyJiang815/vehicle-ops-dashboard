@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.3
+
+- 口径修正：卡片这一行改成「由 xxx 于 MM-DD HH:MM 发起」，时间取**申请时间**（OTA 任务 `applyTime`），不再是部署成功时间
+- 版本记录里带了 `otaTaskId`，采集时按任务 ID 取发起人（`addUser`）与申请时间，悬停可看到任务号
+- 新增 `deploy_task` 列记录任务 ID（`0001_init.sql` 带 `add column if not exists`）
+- 任务详情接口失败时只显示发起人、不显示时间，避免把成功时间当成申请时间
+
 ## 1.3.2
 
 - 卡片版本区新增一行「由 xxx 于 MM-DD HH:MM 部署」：当前版本是谁在什么时候部署的一眼可见
