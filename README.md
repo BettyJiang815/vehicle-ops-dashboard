@@ -133,6 +133,7 @@ class YourPlatformProvider:
 # web/.env.local
 VITE_MONITOR_URL_TEMPLATE=https://your-platform.example.com/live?vin={vin}&t={heartbeat}
 VITE_TASK_URL_TEMPLATE=https://your-platform.example.com/tasks?vin={vin}&from={dayStart}&to={dayEnd}
+VITE_DEPLOY_TASK_URL_TEMPLATE=https://your-platform.example.com/deploy/task?taskId={task}
 VITE_VEHICLE_SOURCE_URL=https://your-platform.example.com/vehicles
 ```
 

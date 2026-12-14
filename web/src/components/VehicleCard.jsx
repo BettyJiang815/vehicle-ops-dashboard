@@ -132,29 +132,39 @@ export default function VehicleCard({ row, changedAt }) {
             整车 {row.overall_version}
           </div>
         ) : null}
-        <div
-          className="mt-1 flex items-center gap-1 text-[10px] text-slate-500"
-          title={
-            (deploy
-              ? [
-                  deploy.at ? `申请时间：${deploy.at.toLocaleString("zh-CN", { hour12: false })}` : "",
-                  deploy.task ? `任务 #${deploy.task}` : "",
-                ]
-                  .filter(Boolean)
-                  .join(" · ")
-              : "") || "数据源里没有这辆车当前版本的部署记录"
-          }
-        >
-          <User className="h-2.5 w-2.5 shrink-0 text-slate-300" />
-          <span className="truncate">
-            {deploy
-              ? [
-                  deploy.by ? `由 ${deploy.by}` : "发起人未知",
-                  deploy.at ? `于 ${fmtClock(deploy.at)} 发起` : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")
-              : "部署记录暂无"}
+        <div className="mt-2 flex items-center gap-1.5 border-t border-slate-200/80 pt-2">
+          <User className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          <span className="shrink-0 text-[11px] text-slate-400">发起人</span>
+          {deploy?.by ? (
+            links.deploy ? (
+              <a
+                href={links.deploy}
+                target="_blank"
+                rel="noreferrer"
+                title={`打开任务 #${deploy.task}`}
+                className="truncate text-[12px] font-semibold text-slate-800 transition hover:text-sky-600 hover:underline"
+              >
+                {deploy.by}
+              </a>
+            ) : (
+              <span className="truncate text-[12px] font-semibold text-slate-800" title={deploy.by}>
+                {deploy.by}
+              </span>
+            )
+          ) : (
+            <span className="truncate text-[12px] text-slate-400">暂无记录</span>
+          )}
+          <span
+            className="ml-auto shrink-0 text-[11px] tabular-nums text-slate-500"
+            title={
+              deploy?.at
+                ? `申请时间：${deploy.at.toLocaleString("zh-CN", { hour12: false })}${
+                    deploy.task ? ` · 任务 #${deploy.task}` : ""
+                  }`
+                : "数据源里没有这辆车当前版本的部署记录"
+            }
+          >
+            {deploy?.at ? fmtClock(deploy.at) : ""}
           </span>
         </div>
       </div>
