@@ -38,6 +38,16 @@ export function minutesSince(value) {
   return (Date.now() - date.getTime()) / 60000;
 }
 
+/** 当前版本的部署人 / 部署时间：优先用表字段，老数据回退到 payload 里的原始字段。 */
+export function deployInfo(row) {
+  if (!row) return null;
+  const by = String(row.deployed_by || row.payload?.autocarUser || "").trim();
+  const raw = row.deployed_at || (row.payload?.autocarTs ? Number(row.payload.autocarTs) : null);
+  const date = raw ? (typeof raw === "number" ? new Date(raw) : parseTime(raw)) : null;
+  if (!by && !date) return null;
+  return { by, at: date };
+}
+
 export function isOnline(row) {
   const mins = minutesSince(row.heartbeat_at);
   return mins !== null && mins <= STALE_MINUTES;

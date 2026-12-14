@@ -111,6 +111,8 @@ class YourPlatformProvider:
                 status=item.get("status", ""),
                 place=item.get("city", ""),
                 heartbeat_at=item.get("last_seen"),
+                deployed_by=item.get("deploy_user", ""),
+                deployed_at=item.get("deploy_time"),
                 raw=item,
             )
             for item in raw
@@ -189,6 +191,7 @@ vehicle-ops-dashboard/
 | `status` | 运行中 / 初始化失败 / 已收车…… | 平台状态码翻译；没有实时状态时按班次推算，带 `*` |
 | `place` | 当前约车地点 | 取不到就回落到车辆归属地 |
 | `heartbeat_at` | 最近一次上报时间 | 页面上的「在线 · 3 分钟前」就是它 |
+| `deployed_by` / `deployed_at` | 当前版本是谁、什么时候部署的 | 取自平台版本记录；没有记录时卡片显示「部署记录暂无」 |
 | 在线判定 | **20 分钟内上报 = 在线** | 这个值必须比采集周期长，否则每次采集前会集体闪成「离线」 |
 | `collected_at` | 本次采集时间 | 超过 20 分钟，卡片显示「数据未更新」，不冤枉车掉线 |
 

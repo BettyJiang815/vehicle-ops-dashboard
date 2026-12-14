@@ -1,10 +1,11 @@
-import { CarFront, Clock, ExternalLink, Flag, List, MapPin, Play, Sparkles, Wifi, WifiOff } from "lucide-react";
+import { CarFront, Clock, ExternalLink, Flag, List, MapPin, Play, Sparkles, User, Wifi, WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { buildLinks } from "@/lib/external-links";
 import {
   STALE_MINUTES,
   STALE_DATA_MINUTES,
+  deployInfo,
   fmtAgo,
   fmtClock,
   isOnline,
@@ -53,6 +54,7 @@ export default function VehicleCard({ row, changedAt }) {
   const beatMinutes = minutesSince(row.heartbeat_at);
   const beatStale = beatMinutes !== null && beatMinutes > STALE_MINUTES;
   const missingVersion = !row.firmware_version;
+  const deploy = deployInfo(row);
   const alert = missingVersion || row.status === "初始化失败" || row.status === "平台无此车";
   const searchKey = row.name || row.vin;
   const links = buildLinks(row);
@@ -130,6 +132,26 @@ export default function VehicleCard({ row, changedAt }) {
             整车 {row.overall_version}
           </div>
         ) : null}
+        <div
+          className="mt-1 flex items-center gap-1 text-[10px] text-slate-500"
+          title={
+            deploy?.at
+              ? `部署时间：${deploy.at.toLocaleString("zh-CN", { hour12: false })}`
+              : "数据源里没有这辆车当前版本的部署记录"
+          }
+        >
+          <User className="h-2.5 w-2.5 shrink-0 text-slate-300" />
+          <span className="truncate">
+            {deploy
+              ? [
+                  deploy.by ? `由 ${deploy.by}` : "部署人未知",
+                  deploy.at ? `于 ${fmtClock(deploy.at)} 部署` : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")
+              : "部署记录暂无"}
+          </span>
+        </div>
       </div>
 
       <div className="mt-2 divide-y divide-slate-50">

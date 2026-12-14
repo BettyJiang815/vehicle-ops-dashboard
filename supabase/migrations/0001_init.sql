@@ -17,12 +17,20 @@ create table if not exists public.vehicle_status (
   purpose          text default '',
   slot             text default '',
   heartbeat_at     timestamptz,
+  deployed_by      text default '',
+  deployed_at      timestamptz,
   collected_at     timestamptz default now(),
   payload          jsonb default '{}'::jsonb
 );
 
+-- 老库升级：这两列是 1.3.2 加的，create table if not exists 不会补列，所以单独 add
+alter table public.vehicle_status add column if not exists deployed_by text default '';
+alter table public.vehicle_status add column if not exists deployed_at timestamptz;
+
 comment on table  public.vehicle_status is '车辆最新状态快照，一辆车一行';
 comment on column public.vehicle_status.payload is '采集到的原始 JSON，新增字段不用改表';
+comment on column public.vehicle_status.deployed_by is '当前版本的部署人';
+comment on column public.vehicle_status.deployed_at is '当前版本的部署时间';
 
 -- ---------------------------------------------------------------- 事件表
 -- 只追加：版本 / 状态 / 约车地点发生变化时写一条，用于「最近变化」和回溯

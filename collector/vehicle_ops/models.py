@@ -21,6 +21,8 @@ class Vehicle:
     purpose: str = ""
     slot: str = ""
     heartbeat_at: str | None = None
+    deployed_by: str = ""
+    deployed_at: str | None = None
     raw: dict[str, Any] = field(default_factory=dict)
 
     @property
